@@ -4,6 +4,8 @@ Pay your contractors in USDC; every payment carries the sanctions screen that wa
 
 Paysheet takes a sheet of payees (name, wallet, amount). Before any money moves it buys three sanctions checks per row from named providers on [Telegraph](https://telegraphprotocol.com/), paying for each one itself from a prepaid Telegraph balance. A row is paid only if all three checks answer "no match" in so many words and none of them scores the name as close to a listed one. Anything else is held, with the reason shown.
 
+**Why three checks.** Two of them ask different providers about the name, and the third asks about the wallet address. Together they cost 0.03 test USDC a row. Paysheet names its providers because the routed endpoint failed our paid test on 13 Nov 2026: it sent every request to one general provider, which answered "no match" for all ten listed names we tried. It asks two providers about the name because one can miss. In the recorded run under Evidence, one provider answered "no match" for Gazprombank and the other matched it.
+
 Live: https://paysheet.timidan.xyz
 
 Testnet only. Payments are test USDC on Base Sepolia; the checks are charged to a prepaid Telegraph balance on Ethereum Sepolia. Built for Telegraph Hackathon Season II, Mission 02 (Stablecoin).
@@ -11,11 +13,13 @@ Testnet only. Payments are test USDC on Base Sepolia; the checks are charged to 
 ## What happens to a row
 
 1. **Screen.** The payee's name goes to two providers and the wallet address goes to one. Each request costs 0.01 test USDC, charged to the app's prepaid Telegraph escrow balance against a signed request. No person approves it.
-2. **Decide.** All three say "no match": the row can be paid. A match, or a "no match" with a similarity score of 0.7 or more: held. A provider that errors, answers for a different name, or leaves the match field empty: held as unresolved. A missing answer never counts as a pass.
+2. **Decide.** All three say "no match": the row can be paid. A match, or a "no match" with a similarity score of 0.7 or more: held. A provider that errors, answers for a different name, leaves the match field empty, or answers "no match" with no Telegraph receipt: held as unresolved. A missing answer never counts as a pass.
 3. **Pay.** Each payment is a plain USDC `transfer` with a 32-byte fingerprint of the screen appended to the call data. The fingerprint is the hash of the name, wallet, amount, the three Telegraph receipts and the time of the screen, so the transfer on the explorer points back to the checks that allowed it.
 4. **Record.** Every run has a public page with each row's checks, the Telegraph receipt hashes, and the transfer.
 
-If a provider is down or answers with empty fields, the row is held as unresolved. The app's own daily run screens again within the hour, and the home page keeps showing the last sample that every provider answered. This happened on 14 Nov 2026: both providers returned empty answers for one run, six rows were held, and the next run an hour or so later paid the three clean ones.
+If a provider is down or answers with empty fields, the row is held as unresolved. The app's own daily run screens again within the hour, and the home page keeps showing the last sample that every provider answered. This happened on 14 Nov 2026: both providers returned empty answers for one run, six rows were held, and the next run, about two and a half hours later, paid the three clean ones.
+
+A longer outage ran from 17 Nov 23:54 to 18 Nov 12:54 UTC. Telegraph's x402 payment on Base Sepolia refused every paid request (status 402) for 14 hourly runs in a row, 252 requests in all. Every run held all six rows and paid nothing. We reported it as [bounties issue 214](https://github.com/telegraphprotocol/bounties/issues/214) and moved the checks to Telegraph's escrow payment. The first run on escrow, at 13:45 UTC on 18 Nov, paid the three clean rows.
 
 A held name can be released by the person who made the sheet, with a written reason that stays on the record. A row held because of its wallet address cannot be released. Released rows are paid from the payer's own wallet, never the app's.
 
@@ -30,14 +34,40 @@ A held name can be released by the person who made the sheet, with a written rea
 | Price | 0.01 test USDC per request, three requests per row |
 | Payment | Telegraph escrow on Ethereum Sepolia (`scheme: escrow`): one deposit, then a signed message per request; receipt in the `x-payment-response` header |
 
-Requests go to named providers, not to the routed endpoint. In our paid test on 13 Nov 2026 the routed endpoint sent every request to one general provider that answered "no match" for all ten listed names we tried.
+Requests go to named providers, never to the routed endpoint. The reason is at the top of this page.
+
+A sample request:
+
+```
+POST https://devnode.telegraphprotocol.com/engine/v1/ask/64175
+{"intent": "SANCTIONS_SCREENING_MATCH_GENERAL", "params": {"name": "Mahan Air"}}
+```
+
+The node first answers 402 with an escrow challenge. Paysheet checks that the challenge carries its own price, contract and provider, signs it, and sends the request again. The answer recorded on 18 Nov 2026, cut down to the fields Paysheet reads:
+
+```json
+{
+  "miner_id": "64175",
+  "input": { "name": "Mahan Air" },
+  "result": { "matched": true, "matches": ["MAHAN AIR", "ماهان ایر"], "match_score": 1 },
+  "field_status": { "matched": "ok" }
+}
+```
+
+The receipt arrives in the `x-payment-response` header:
+
+```json
+{ "receipt_hash": "0x9a520cd92e1094013ed9670d16f729aa16045c22c0c9f06c464d8caa3aa4c06f", "rail": "escrow", "amount_uusdc": "10000" }
+```
+
+Expected result: this answer is a match, so the row is held. A clean name comes back with `"matched": false` and a score under 0.7, and the row can be paid once all three checks say so.
 
 The app also runs on its own once a day: it screens the sample sheet and pays the rows that pass, with nobody present.
 
 ## Evidence
 
 - `test/fixtures/live-names.json` holds the recorded answers from a paid run through this code on 18 Nov 2026: 10 listed names, 10 invented names, 5 common names and 4 wallet addresses, with their receipts. All 10 listed names and both listed wallets were held; all 10 invented names and both unlisted wallets passed.
-- What that run also showed: one provider answered "no match" for Gazprombank with a similarity score of 0.73, and the 0.7 rule is what holds it there. The same rule holds four of the five common names (for example Maria Garcia), which a person can release with a reason. Two listed wallets is a small sample, and one provider screens wallets.
+- What that run also showed: one provider answered "no match" for Gazprombank with a similarity score of 0.73. The other provider matched it, so the row is held either way; the 0.7 rule is what stops that first answer from counting as a pass. The same rule holds four of the five common names (for example Maria Garcia), where the second provider found nothing. A person can release those with a reason. The fifth, Mohammed Ali, is an outright match at both providers. Two listed wallets is a small sample, and one provider screens wallets.
 - `npm test` replays those answers through the pay-or-hold rule.
 - `PAYSHEET_KEY_FILE=<key file> node scripts/live-check.mjs` repeats the paid run (0.54 test USDC from the key's Telegraph balance).
 
@@ -81,7 +111,7 @@ The second command builds the pages in `web/` (React, Tailwind, Motion). Open ht
 
 Try it:
 
-1. The home page shows the latest scheduled run of the sample sheet: three rows pass, three are held (a similar name, a listed wallet, a listed name).
+1. The home page shows the latest scheduled run of the sample sheet: three rows pass, three are held (a common name that matches a listed one, a listed wallet, a listed name).
 2. Choose "Change the sheet and run it yourself", add a row with a well-known listed name such as Rosneft, and press "Screen this sheet". That row is held; the others pass and can be paid.
 3. Open a held row to see which provider said what, and the receipt hash for each request.
 
