@@ -14,13 +14,15 @@ export const DIAMOND = "0x72a70e949362670bf8bcead24efc5b8f950aa08b";
 // A miner's own "no match" does not clear a name this similar to a listed one.
 export const HOLD_SCORE = 0.7;
 
-// Two independent miners screen the name; the first also screens the wallet.
+// Two independent miners screen the name; a third screens the wallet.
+// 64175 was replaced on 26 Nov 2026 after it failed every request for a day.
 export const MINERS = {
-  "64175": "OathCast Sanctions Screen",
+  "731002": "Counterproof Sanctions Screener",
   "710637": "Sanctions Name Evidence",
+  "4433": "LiveCert",
 };
-export const NAME_MINERS = ["64175", "710637"];
-export const WALLET_MINER = "64175";
+export const NAME_MINERS = ["731002", "710637"];
+export const WALLET_MINER = "4433";
 
 // One answer -> "clean" | "match" | "unresolved".
 // Clean only when the miner we named answered the question we sent with an

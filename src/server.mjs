@@ -134,6 +134,8 @@ async function dailyRun() {
       if (last.rows.some(testPayable)) await demoPay(last); // retry rows a failed transfer left unpaid
       return;
     }
+    // During an outage, re-screens stop at half the day's checks so visitors keep the rest.
+    if (last && unclear(last) && spend().requests + SAMPLE.length * 3 > LIMITS.requestsPerDay / 2) return;
     const { run, done } = startRun(SAMPLE, "scheduled");
     await done;
     if (run.rows.some(testPayable)) await demoPay(run);

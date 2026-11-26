@@ -23,6 +23,8 @@ If a provider is down or answers with empty fields, the row is held as unresolve
 
 A longer outage ran from 17 Nov 23:54 to 18 Nov 12:54 UTC. Telegraph's x402 payment on Base Sepolia refused every paid request (status 402) for 14 hourly runs in a row, 252 requests in all. Every run held all six rows and paid nothing. We reported it as [bounties issue 214](https://github.com/telegraphprotocol/bounties/issues/214) and moved the checks to Telegraph's escrow payment. The first run on escrow, at 13:45 UTC on 18 Nov, paid the three clean rows.
 
+From 25 Nov 14:45 UTC, provider 64175 answered HTTP 500 to every request, with no receipt. Paysheet held every row for 22 hourly runs and paid nothing. On 26 Nov it moved its second name check to miner 731002 and its wallet check to miner 4433. We tried both with paid requests first: 731002 matched all 5 listed names and passed all 5 invented ones, and 4433 matched all 8 listed wallets and passed all 6 unlisted ones.
+
 A held name can be released by the person who made the sheet, with a written reason that stays on the record. A row held because of its wallet address cannot be released. Released rows are paid from the payer's own wallet, never the app's.
 
 ## The Telegraph requests
@@ -31,8 +33,8 @@ A held name can be released by the person who made the sheet, with a written rea
 |---|---|
 | Intent | `SANCTIONS_SCREENING_MATCH_GENERAL` |
 | Node | `https://devnode.telegraphprotocol.com/engine/v1/ask/{minerId}` |
-| Name checks | miner 64175 (OathCast Sanctions Screen) and miner 710637 (Sanctions Name Evidence) |
-| Wallet check | miner 64175 |
+| Name checks | miner 731002 (Counterproof Sanctions Screener) and miner 710637 (Sanctions Name Evidence) |
+| Wallet check | miner 4433 (LiveCert) |
 | Price | 0.01 test USDC per request, three requests per row |
 | Payment | Telegraph escrow on Ethereum Sepolia (`scheme: escrow`): one deposit, then a signed message per request; receipt in the `x-payment-response` header |
 
@@ -41,17 +43,17 @@ Requests go to named providers, never to the routed endpoint. The reason is at t
 A sample request:
 
 ```
-POST https://devnode.telegraphprotocol.com/engine/v1/ask/64175
+POST https://devnode.telegraphprotocol.com/engine/v1/ask/731002
 {"intent": "SANCTIONS_SCREENING_MATCH_GENERAL", "params": {"name": "Mahan Air"}}
 ```
 
-The node first answers 402 with an escrow challenge. Paysheet checks that the challenge carries its own price, contract and provider, signs it, and sends the request again. The answer recorded on 18 Nov 2026, cut down to the fields Paysheet reads:
+The node first answers 402 with an escrow challenge. Paysheet checks that the challenge carries its own price, contract and provider, signs it, and sends the request again. The answer recorded on 26 Nov 2026, cut down to the fields Paysheet reads:
 
 ```json
 {
-  "miner_id": "64175",
+  "miner_id": "731002",
   "input": { "name": "Mahan Air" },
-  "result": { "matched": true, "matches": ["MAHAN AIR", "ماهان ایر"], "match_score": 1 },
+  "result": { "matched": true, "match_score": 1 },
   "field_status": { "matched": "ok" }
 }
 ```
@@ -59,7 +61,7 @@ The node first answers 402 with an escrow challenge. Paysheet checks that the ch
 The receipt arrives in the `x-payment-response` header:
 
 ```json
-{ "receipt_hash": "0x9a520cd92e1094013ed9670d16f729aa16045c22c0c9f06c464d8caa3aa4c06f", "rail": "escrow", "amount_uusdc": "10000" }
+{ "receipt_hash": "0xaf7f97e6915b6968bcc59b6445dd2f5da2f4f3224ab9eed3ff391b732389cd4b", "rail": "escrow", "amount_uusdc": "10000" }
 ```
 
 Expected result: this answer is a match, so the row is held. A clean name comes back with `"matched": false` and a score under 0.7, and the row can be paid once all three checks say so.
@@ -68,7 +70,7 @@ The app also runs on its own once a day: it screens the sample sheet and pays th
 
 ## Evidence
 
-- `test/fixtures/live-names.json` holds the recorded answers from a paid run through this code on 18 Nov 2026: 10 listed names, 10 invented names, 5 common names and 4 wallet addresses, with their receipts. All 10 listed names and both listed wallets were held; all 10 invented names and both unlisted wallets passed.
+- `test/fixtures/live-names.json` holds the recorded answers from a paid run through this code on 18 Nov 2026, with the providers of that time (64175 for one name check and the wallet, 710637 for the other name check): 10 listed names, 10 invented names, 5 common names and 4 wallet addresses, with their receipts. All 10 listed names and both listed wallets were held; all 10 invented names and both unlisted wallets passed.
 - What that run also showed: one provider answered "no match" for Gazprombank with a similarity score of 0.73. The other provider matched it, so the row is held either way; the 0.7 rule is what stops that first answer from counting as a pass. The same rule holds four of the five common names (for example Maria Garcia), where the second provider found nothing. A person can release those with a reason. The fifth, Mohammed Ali, is an outright match at both providers. Two listed wallets is a small sample, and one provider screens wallets.
 - `npm test` replays those answers through the pay-or-hold rule.
 - `PAYSHEET_KEY_FILE=<key file> node scripts/live-check.mjs` repeats the paid run (0.54 test USDC from the key's Telegraph balance).
@@ -131,6 +133,7 @@ Settings:
 - 10 rows per sheet, 300 screening requests a day (3 test USDC), 6 runs an hour per visitor.
 - The app's wallet pays only sheets of 0.25 test USDC or less, and at most 2 test USDC a day. Larger sheets are paid from the visitor's own wallet; the app never holds anyone's funds.
 - A screen is good for 24 hours. After that the row must be screened again before it can be paid.
+- During an outage the app re-screens its sample sheet every hour, but stops once half of the day's 300 requests are used, so visitors keep the rest.
 
 ## Limits
 
