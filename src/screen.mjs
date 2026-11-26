@@ -62,7 +62,7 @@ export async function makeAsker(privateKey) {
   // Ask for the challenge, check it, sign it, send the request again with the signature.
   async function pay(miner, init) {
     const url = `${NODE}/${miner}`;
-    const first = await fetch(url, { ...init, signal: AbortSignal.timeout(20_000) });
+    const first = await fetch(url, { ...init, signal: AbortSignal.timeout(60_000) }); // with several checks at once, the node's 402 has taken over 20 s
     if (first.status !== 402) return first;
     const header = first.headers.get("payment-required");
     const offer = header && JSON.parse(Buffer.from(header, "base64").toString()).accepts?.find((a) => a.scheme === "escrow");
