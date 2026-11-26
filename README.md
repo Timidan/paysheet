@@ -8,6 +8,8 @@ Paysheet takes a sheet of payees (name, wallet, amount). Before any money moves 
 
 Live: https://paysheet.timidan.xyz
 
+Demo (3 min 15 s, no sound): https://youtu.be/dkuxu2lfxhk
+
 Testnet only. Payments are test USDC on Base Sepolia; the checks are charged to a prepaid Telegraph balance on Ethereum Sepolia. Built for Telegraph Hackathon Season II, Mission 02 (Stablecoin).
 
 ## What happens to a row
