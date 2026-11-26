@@ -23,7 +23,7 @@ If a provider is down or answers with empty fields, the row is held as unresolve
 
 A longer outage ran from 17 Nov 23:54 to 18 Nov 12:54 UTC. Telegraph's x402 payment on Base Sepolia refused every paid request (status 402) for 14 hourly runs in a row, 252 requests in all. Every run held all six rows and paid nothing. We reported it as [bounties issue 214](https://github.com/telegraphprotocol/bounties/issues/214) and moved the checks to Telegraph's escrow payment. The first run on escrow, at 13:45 UTC on 18 Nov, paid the three clean rows.
 
-From 25 Nov 14:45 UTC, provider 64175 answered HTTP 500 to every request, with no receipt. Paysheet held every row for 22 hourly runs and paid nothing. On 26 Nov it moved its second name check to miner 731002 and its wallet check to miner 4433. We tried both with paid requests first: 731002 matched all 5 listed names and passed all 5 invented ones, and 4433 matched all 8 listed wallets and passed all 6 unlisted ones.
+From 25 Nov 14:45 UTC, provider 64175 answered HTTP 500 to every request, with no receipt. Paysheet held every row for 23 hourly runs and paid nothing. On 26 Nov it moved its second name check to miner 731002 and its wallet check to miner 4433. We tried both with paid requests first: 731002 matched all 5 listed names and passed all 5 invented ones, and 4433 matched all 8 listed wallets and passed all 6 unlisted ones.
 
 A held name can be released by the person who made the sheet, with a written reason that stays on the record. A row held because of its wallet address cannot be released. Released rows are paid from the payer's own wallet, never the app's.
 
