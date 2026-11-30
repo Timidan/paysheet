@@ -12,6 +12,15 @@ Demo (3 min 15 s, no sound): https://youtu.be/dkuxu2lfxhk
 
 Testnet only. Payments are test USDC on Base Sepolia; the checks are charged to a prepaid Telegraph balance on Ethereum Sepolia. Built for Telegraph Hackathon Season II, Mission 02 (Stablecoin).
 
+## Who pays for it
+
+A business that pays contractors or suppliers in stablecoins, and has to show afterwards that each payment was screened before it left.
+
+- **What it gets:** a payout run in which every transfer points to its own screen. The run's public page is the audit record.
+- **What it costs to provide:** three Telegraph checks per row, 0.03 test USDC at the providers' current price of 0.01 a request, plus the gas for each transfer.
+- **Why it recurs:** a screen is good for 24 hours, so every payout run screens every row again. A company paying 40 contractors twice a month buys 80 screened rows a month, which is 2.40 USDC of checks.
+- **Price:** not set. The unit to charge for is the screened row. Nothing is charged on testnet.
+
 ## What happens to a row
 
 1. **Screen.** The payee's name goes to two providers and the wallet address goes to one. Each request costs 0.01 test USDC, charged to the app's prepaid Telegraph escrow balance against a signed request. No person approves it.
