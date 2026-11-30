@@ -141,3 +141,7 @@ Settings:
 - "No match" is not legal clearance. Paysheet calls a row screened, never cleared.
 - No checks by date of birth or country, no fiat, payouts on one chain, no approvals by several people.
 - Runs are stored in one JSON file. That suits a demo, not production.
+
+## Licence
+
+MIT, see `LICENSE`. The logos in `web/public/logos/` belong to their owners and are not covered by it.
