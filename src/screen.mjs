@@ -16,13 +16,14 @@ export const HOLD_SCORE = 0.7;
 
 // Two independent miners screen the name; a third screens the wallet.
 // 64175 was replaced on 26 Nov 2026 after it failed every request for a day.
+// On 2 Dec 2026 the node retired the old ids (731002, 710637, 4433) for on-chain registration ids.
 export const MINERS = {
-  "731002": "Counterproof Sanctions Screener",
-  "710637": "Sanctions Name Evidence",
-  "4433": "LiveCert",
+  "5298": "Counterproof Sanctions Screener",
+  "4860": "Sanctions Name Evidence",
+  "6126": "LiveCert",
 };
-export const NAME_MINERS = ["731002", "710637"];
-export const WALLET_MINER = "4433";
+export const NAME_MINERS = ["5298", "4860"];
+export const WALLET_MINER = "6126";
 
 // One answer -> "clean" | "match" | "unresolved".
 // Clean only when the miner we named answered the question we sent with an

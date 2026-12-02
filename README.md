@@ -42,21 +42,23 @@ A held name can be released by the person who made the sheet, with a written rea
 |---|---|
 | Intent | `SANCTIONS_SCREENING_MATCH_GENERAL` |
 | Node | `https://devnode.telegraphprotocol.com/engine/v1/ask/{minerId}` |
-| Name checks | miner 731002 (Counterproof Sanctions Screener) and miner 710637 (Sanctions Name Evidence) |
-| Wallet check | miner 4433 (LiveCert) |
+| Name checks | miner 5298 (Counterproof Sanctions Screener) and miner 4860 (Sanctions Name Evidence) |
+| Wallet check | miner 6126 (LiveCert) |
 | Price | 0.01 test USDC per request, three requests per row |
 | Payment | Telegraph escrow on Ethereum Sepolia (`scheme: escrow`): one deposit, then a signed message per request; receipt in the `x-payment-response` header |
 
 Requests go to named providers, never to the routed endpoint. The reason is at the top of this page.
 
+On 2 Dec 2026 the node retired its old provider ids for on-chain registration ids: 731002 became 5298, 710637 became 4860 and 4433 became 6126. The old ids now answer HTTP 400 (`retired_miner_id`), so Paysheet held every row it screened between that change and the update.
+
 A sample request:
 
 ```
-POST https://devnode.telegraphprotocol.com/engine/v1/ask/731002
+POST https://devnode.telegraphprotocol.com/engine/v1/ask/5298
 {"intent": "SANCTIONS_SCREENING_MATCH_GENERAL", "params": {"name": "Mahan Air"}}
 ```
 
-The node first answers 402 with an escrow challenge. Paysheet checks that the challenge carries its own price, contract and provider, signs it, and sends the request again. The answer recorded on 26 Nov 2026, cut down to the fields Paysheet reads:
+The node first answers 402 with an escrow challenge. Paysheet checks that the challenge carries its own price, contract and provider, signs it, and sends the request again. The answer recorded on 26 Nov 2026, under the provider's old id, cut down to the fields Paysheet reads:
 
 ```json
 {
