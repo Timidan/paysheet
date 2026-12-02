@@ -119,7 +119,7 @@ export async function screenRow(ask, row) {
   const screenHash = keccak256(
     toHex(JSON.stringify({
       name: row.name,
-      wallet: row.wallet.toLowerCase(),
+      wallet: /^0x/i.test(row.wallet) ? row.wallet.toLowerCase() : row.wallet, // a Solana address is case-sensitive
       amount: row.amount,
       receipts: checks.map((c) => c.receipt?.receipt_hash ?? null),
       screenedAt,

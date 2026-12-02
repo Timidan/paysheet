@@ -79,6 +79,26 @@ Expected result: this answer is a match, so the row is held. A clean name comes 
 
 The app also runs on its own once a day: it screens the sample sheet and pays the rows that pass, with nobody present.
 
+## The same screen, settled on Solana
+
+`scripts/solana-settle.mjs` runs the same three checks on five payees and settles the rows that pass on Solana devnet. Each payment carries its screen's fingerprint in a memo, and it counts as paid only once the script has read the transfer and the memo back from the chain. The live app still pays on Base Sepolia.
+
+The run on 2 Dec 2026 (`test/fixtures/solana-devnet-run.json`), checks in the order name, name, wallet:
+
+| Payee | Checks | Result |
+|---|---|---|
+| Adaeze Okonkwo Farms | clean, clean, clean | paid 0.03 SOL ([transaction](https://explorer.solana.com/tx/4gJ4WQjRhyLMPA3bDd7r7xHZPTxkTKyZt58g1yVBspaMkspenQwxCRUzYM5Su8yqYB8v5GLPamxkJ6tLL2ciZ65z?cluster=devnet)) |
+| Kestrel Pixel Labs | clean, clean, clean | paid 0.05 SOL ([transaction](https://explorer.solana.com/tx/21LasZ8UjouaLDut1KgsCXBtnFk8zzkjQjwiqF65iYoz6t3wrM3x6NQ16rKBukh9RXBrWmb4bFUk2Sexi4U1sR4B?cluster=devnet)) |
+| Mohammed Ali | match, match, clean | held, nothing sent |
+| Mahan Air | match, match, clean | held, nothing sent |
+| Blue Heron Translations | clean, clean, clean | paid 0.02 SOL ([transaction](https://explorer.solana.com/tx/46pf71hY4GwQms42dvDBYKiNe7Qmq2YTeeKAoHAym6dgaiPM7AgHwtgtjP8jz5YebtSGjG9KNF8kB56zw3nkjofH?cluster=devnet)) |
+
+All 15 checks carry a Telegraph receipt. Payments are in devnet SOL, not USDC.
+
+On Solana the wallet check proves nothing yet. The wallet provider answered "no match" for a Solana address and also for a string that is not an address, and we have no listed Solana address to test it with. So on Solana the two name checks decide.
+
+Run it: `PAYSHEET_KEY_FILE=<key file> SOLANA_KEY_FILE=<devnet keypair> node scripts/solana-settle.mjs` (0.15 test USDC of checks from the key's Telegraph balance, 0.10 devnet SOL plus fees).
+
 ## Evidence
 
 - `test/fixtures/live-names.json` holds the recorded answers from a paid run through this code on 18 Nov 2026, with the providers of that time (64175 for one name check and the wallet, 710637 for the other name check): 10 listed names, 10 invented names, 5 common names and 4 wallet addresses, with their receipts. All 10 listed names and both listed wallets were held; all 10 invented names and both unlisted wallets passed.
@@ -150,7 +170,7 @@ Settings:
 
 - Names and wallet addresses are screened against the lists the providers hold. Those lists are dated snapshots.
 - "No match" is not legal clearance. Paysheet calls a row screened, never cleared.
-- No checks by date of birth or country, no fiat, payouts on one chain, no approvals by several people.
+- No checks by date of birth or country, no fiat, no approvals by several people. The app pays on Base Sepolia; Solana is a script, not a button.
 - Runs are stored in one JSON file. That suits a demo, not production.
 
 ## Licence

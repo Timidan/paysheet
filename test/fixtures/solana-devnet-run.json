@@ -1,0 +1,387 @@
+{
+  "network": "Solana devnet",
+  "rpc": "https://api.devnet.solana.com",
+  "payer": "CJXiZmD3uyYYihtVkww5W2mhJCaKrc5qP5Cig4GyWb7C",
+  "at": "2026-12-02T06:55:59.498Z",
+  "rows": [
+    {
+      "name": "Adaeze Okonkwo Farms",
+      "wallet": "WStVgUA83RRbP7DuxdoZgTdsYKXwKWc96id2VVsPUTL",
+      "amount": "0.03",
+      "decision": "screened",
+      "screenedAt": "2026-12-02T06:54:36.530Z",
+      "screenHash": "0x40212cdb299e5b1c52c6e338376c57d50e6ad50a2b715003532aaecf7296435d",
+      "checks": [
+        {
+          "miner": "5298",
+          "minerName": "Counterproof Sanctions Screener",
+          "kind": "name",
+          "verdict": "clean",
+          "status": 200,
+          "result": {
+            "name": "Adaeze Okonkwo Farms",
+            "matched": false,
+            "matches": null,
+            "lists": [
+              "US OFAC SDN and non-SDN Consolidated lists (published 2026-11-09)",
+              "UN Security Council Consolidated List (published 2026-11-12)",
+              "EU Consolidated Financial Sanctions List (published 2026-10-23)",
+              "UK Sanctions List (published 2026-11-10)"
+            ],
+            "match_score": 0
+          },
+          "receipt": "0x41da55e134068f095cf7c36058d64347788b2c039d34f072c1ccd6ff57d43e92"
+        },
+        {
+          "miner": "4860",
+          "minerName": "Sanctions Name Evidence",
+          "kind": "name",
+          "verdict": "clean",
+          "status": 200,
+          "result": {
+            "name": "Adaeze Okonkwo Farms",
+            "matched": false,
+            "matches": null,
+            "lists": [
+              "OFAC SDN",
+              "OFAC Consolidated (non-SDN)",
+              "UK Sanctions List (entities only)",
+              "Canada autonomous sanctions (entities only)",
+              "EU Financial Sanctions (entities only)",
+              "US BIS Entity List (export controls)",
+              "US BIS Military End User List (export controls)",
+              "US BIS Denied Persons List (dated standard export-denial orders)",
+              "UK Sanctions List (ships)",
+              "US BIS Entity List (additional primary-row corroborated records)",
+              "Canada autonomous sanctions (November 5 additional entities)",
+              "Canada autonomous sanctions (corroborated ships)",
+              "Canada autonomous sanctions (November 5 Iranian entity amendment)"
+            ],
+            "match_score": 0
+          },
+          "receipt": "0x8192eb624edc31b153b406de0a6abb4da67c209f7b09ee3fdf6abdc49926cd7c"
+        },
+        {
+          "miner": "6126",
+          "minerName": "LiveCert",
+          "kind": "wallet",
+          "verdict": "clean",
+          "status": 200,
+          "result": {
+            "name": null,
+            "matched": false,
+            "matches": null,
+            "lists": null,
+            "match_score": null
+          },
+          "receipt": "0xb8c7edb1080f781d4ed37a667835698275cfb809a3bfe2600aa0bad73dbb7316"
+        }
+      ],
+      "pay": {
+        "state": "settled",
+        "asset": "SOL",
+        "signature": "4gJ4WQjRhyLMPA3bDd7r7xHZPTxkTKyZt58g1yVBspaMkspenQwxCRUzYM5Su8yqYB8v5GLPamxkJ6tLL2ciZ65z",
+        "memo": "paysheet screen 0x40212cdb299e5b1c52c6e338376c57d50e6ad50a2b715003532aaecf7296435d",
+        "explorer": "https://explorer.solana.com/tx/4gJ4WQjRhyLMPA3bDd7r7xHZPTxkTKyZt58g1yVBspaMkspenQwxCRUzYM5Su8yqYB8v5GLPamxkJ6tLL2ciZ65z?cluster=devnet"
+      }
+    },
+    {
+      "name": "Kestrel Pixel Labs",
+      "wallet": "HiDgNQME73cpE6dmP2nBPcTzX8NuaGrZBawbvFMm2Pac",
+      "amount": "0.05",
+      "decision": "screened",
+      "screenedAt": "2026-12-02T06:54:49.085Z",
+      "screenHash": "0x171a564e161b75885aeccea9a7545ada7b7302ca76c1d3472ed0652dd00734f7",
+      "checks": [
+        {
+          "miner": "5298",
+          "minerName": "Counterproof Sanctions Screener",
+          "kind": "name",
+          "verdict": "clean",
+          "status": 200,
+          "result": {
+            "name": "Kestrel Pixel Labs",
+            "matched": false,
+            "matches": null,
+            "lists": [
+              "US OFAC SDN and non-SDN Consolidated lists (published 2026-11-09)",
+              "UN Security Council Consolidated List (published 2026-11-12)",
+              "EU Consolidated Financial Sanctions List (published 2026-10-23)",
+              "UK Sanctions List (published 2026-11-10)"
+            ],
+            "match_score": 0
+          },
+          "receipt": "0x316e4a3ffeebfcfe51f918815fa27ea79df3b7aed7366146c12224f7dfb08112"
+        },
+        {
+          "miner": "4860",
+          "minerName": "Sanctions Name Evidence",
+          "kind": "name",
+          "verdict": "clean",
+          "status": 200,
+          "result": {
+            "name": "Kestrel Pixel Labs",
+            "matched": false,
+            "matches": null,
+            "lists": [
+              "OFAC SDN",
+              "OFAC Consolidated (non-SDN)",
+              "UK Sanctions List (entities only)",
+              "Canada autonomous sanctions (entities only)",
+              "EU Financial Sanctions (entities only)",
+              "US BIS Entity List (export controls)",
+              "US BIS Military End User List (export controls)",
+              "US BIS Denied Persons List (dated standard export-denial orders)",
+              "UK Sanctions List (ships)",
+              "US BIS Entity List (additional primary-row corroborated records)",
+              "Canada autonomous sanctions (November 5 additional entities)",
+              "Canada autonomous sanctions (corroborated ships)",
+              "Canada autonomous sanctions (November 5 Iranian entity amendment)"
+            ],
+            "match_score": 0
+          },
+          "receipt": "0xfd8ec03dde5aafde79efe9120098d4648a671e2a104dbf39a43890685e7210e3"
+        },
+        {
+          "miner": "6126",
+          "minerName": "LiveCert",
+          "kind": "wallet",
+          "verdict": "clean",
+          "status": 200,
+          "result": {
+            "name": null,
+            "matched": false,
+            "matches": null,
+            "lists": null,
+            "match_score": null
+          },
+          "receipt": "0xdce143d338f35e72065332a3b67b0fc2c98e49906685bd76be5be3f6c983dc5f"
+        }
+      ],
+      "pay": {
+        "state": "settled",
+        "asset": "SOL",
+        "signature": "21LasZ8UjouaLDut1KgsCXBtnFk8zzkjQjwiqF65iYoz6t3wrM3x6NQ16rKBukh9RXBrWmb4bFUk2Sexi4U1sR4B",
+        "memo": "paysheet screen 0x171a564e161b75885aeccea9a7545ada7b7302ca76c1d3472ed0652dd00734f7",
+        "explorer": "https://explorer.solana.com/tx/21LasZ8UjouaLDut1KgsCXBtnFk8zzkjQjwiqF65iYoz6t3wrM3x6NQ16rKBukh9RXBrWmb4bFUk2Sexi4U1sR4B?cluster=devnet"
+      }
+    },
+    {
+      "name": "Mohammed Ali",
+      "wallet": "7WwbbJnZTpNq6iddC6n91yJVbLtaD9Ch2xhWXJPNpDsu",
+      "amount": "0.02",
+      "decision": "held_match",
+      "screenedAt": "2026-12-02T06:55:16.269Z",
+      "screenHash": "0x416f860c5e35258896e1eea7bdce3cdfbea3f5104e65549bf8ab3e049fbe3dd1",
+      "checks": [
+        {
+          "miner": "5298",
+          "minerName": "Counterproof Sanctions Screener",
+          "kind": "name",
+          "verdict": "match",
+          "status": 200,
+          "result": {
+            "name": "Mohammed Ali",
+            "matched": true,
+            "matches": null,
+            "lists": [
+              "US OFAC SDN and non-SDN Consolidated lists (published 2026-11-09)",
+              "UN Security Council Consolidated List (published 2026-11-12)",
+              "EU Consolidated Financial Sanctions List (published 2026-10-23)",
+              "UK Sanctions List (published 2026-11-10)"
+            ],
+            "match_score": 1
+          },
+          "receipt": "0xe1a455c3568c65f420f7d170895e7088e788acd3ca79760225b3808633349fd9"
+        },
+        {
+          "miner": "4860",
+          "minerName": "Sanctions Name Evidence",
+          "kind": "name",
+          "verdict": "match",
+          "status": 200,
+          "result": {
+            "name": "Mohammed Ali",
+            "matched": true,
+            "matches": null,
+            "lists": [
+              "OFAC SDN",
+              "OFAC Consolidated (non-SDN)",
+              "UK Sanctions List (entities only)",
+              "Canada autonomous sanctions (entities only)",
+              "EU Financial Sanctions (entities only)",
+              "US BIS Entity List (export controls)",
+              "US BIS Military End User List (export controls)",
+              "US BIS Denied Persons List (dated standard export-denial orders)",
+              "UK Sanctions List (ships)",
+              "US BIS Entity List (additional primary-row corroborated records)",
+              "Canada autonomous sanctions (November 5 additional entities)",
+              "Canada autonomous sanctions (corroborated ships)",
+              "Canada autonomous sanctions (November 5 Iranian entity amendment)"
+            ],
+            "match_score": 1
+          },
+          "receipt": "0x222ad104c5dfc0141620a8bc10ca4d8ea6ba49630cda9e46640cab634991546b"
+        },
+        {
+          "miner": "6126",
+          "minerName": "LiveCert",
+          "kind": "wallet",
+          "verdict": "clean",
+          "status": 200,
+          "result": {
+            "name": null,
+            "matched": false,
+            "matches": null,
+            "lists": null,
+            "match_score": null
+          },
+          "receipt": "0x4bdc9696e23602bfda39f2076f1726a9f6e3bafa1b122e4602bbbf095be88b67"
+        }
+      ],
+      "pay": null
+    },
+    {
+      "name": "Mahan Air",
+      "wallet": "nHFzK3r43uosXvFgmaNZi9aMriGqWbhn83HDdfAe4JH",
+      "amount": "0.05",
+      "decision": "held_match",
+      "screenedAt": "2026-12-02T06:55:45.362Z",
+      "screenHash": "0x09e3bdf9bfe0e4d973600b10a235cf367554e599c564d2877db762cfeedd2ccb",
+      "checks": [
+        {
+          "miner": "5298",
+          "minerName": "Counterproof Sanctions Screener",
+          "kind": "name",
+          "verdict": "match",
+          "status": 200,
+          "result": {
+            "name": "Mahan Air",
+            "matched": true,
+            "matches": null,
+            "lists": [
+              "US OFAC SDN and non-SDN Consolidated lists (published 2026-11-09)",
+              "UN Security Council Consolidated List (published 2026-11-12)",
+              "EU Consolidated Financial Sanctions List (published 2026-10-23)",
+              "UK Sanctions List (published 2026-11-10)"
+            ],
+            "match_score": 1
+          },
+          "receipt": "0xd00c3ebaec011afba9f29dd9fdea16ad73c65d9f74d1e335342847ce93235d8a"
+        },
+        {
+          "miner": "4860",
+          "minerName": "Sanctions Name Evidence",
+          "kind": "name",
+          "verdict": "match",
+          "status": 200,
+          "result": {
+            "name": null,
+            "matched": null,
+            "matches": null,
+            "lists": null,
+            "match_score": 1
+          },
+          "receipt": "0x9a4cd685ff9d51791dbdc5e7206157dc041c29a6c26298e0ff399094048f7be9"
+        },
+        {
+          "miner": "6126",
+          "minerName": "LiveCert",
+          "kind": "wallet",
+          "verdict": "clean",
+          "status": 200,
+          "result": {
+            "name": null,
+            "matched": false,
+            "matches": null,
+            "lists": null,
+            "match_score": null
+          },
+          "receipt": "0xe4ca69ca7adfa31fdf2d4d2cf88787d7f8c35a36673f857e5ea9321a9887c17b"
+        }
+      ],
+      "pay": null
+    },
+    {
+      "name": "Blue Heron Translations",
+      "wallet": "8pnS4G9HeTZkYqAsutvQkXU4yXtU2a9zrtEnvnwoQi6j",
+      "amount": "0.02",
+      "decision": "screened",
+      "screenedAt": "2026-12-02T06:55:56.197Z",
+      "screenHash": "0x391301bf2de52a1869563b81f29f1841bae35432d6ab18eb889bd0ad80762b22",
+      "checks": [
+        {
+          "miner": "5298",
+          "minerName": "Counterproof Sanctions Screener",
+          "kind": "name",
+          "verdict": "clean",
+          "status": 200,
+          "result": {
+            "name": "Blue Heron Translations",
+            "matched": false,
+            "matches": null,
+            "lists": [
+              "US OFAC SDN and non-SDN Consolidated lists (published 2026-11-09)",
+              "UN Security Council Consolidated List (published 2026-11-12)",
+              "EU Consolidated Financial Sanctions List (published 2026-10-23)",
+              "UK Sanctions List (published 2026-11-10)"
+            ],
+            "match_score": 0
+          },
+          "receipt": "0xb390eb8ef23d09012c1d97d73c9043727c5346e31acd57336081b658dc8bbe42"
+        },
+        {
+          "miner": "4860",
+          "minerName": "Sanctions Name Evidence",
+          "kind": "name",
+          "verdict": "clean",
+          "status": 200,
+          "result": {
+            "name": "Blue Heron Translations",
+            "matched": false,
+            "matches": null,
+            "lists": [
+              "OFAC SDN",
+              "OFAC Consolidated (non-SDN)",
+              "UK Sanctions List (entities only)",
+              "Canada autonomous sanctions (entities only)",
+              "EU Financial Sanctions (entities only)",
+              "US BIS Entity List (export controls)",
+              "US BIS Military End User List (export controls)",
+              "US BIS Denied Persons List (dated standard export-denial orders)",
+              "UK Sanctions List (ships)",
+              "US BIS Entity List (additional primary-row corroborated records)",
+              "Canada autonomous sanctions (November 5 additional entities)",
+              "Canada autonomous sanctions (corroborated ships)",
+              "Canada autonomous sanctions (November 5 Iranian entity amendment)"
+            ],
+            "match_score": 0
+          },
+          "receipt": "0x83fd3d8b24d9f12746e1dbf980465bfc5930d58b33c24072fd3d5db0a85ed6f9"
+        },
+        {
+          "miner": "6126",
+          "minerName": "LiveCert",
+          "kind": "wallet",
+          "verdict": "clean",
+          "status": 200,
+          "result": {
+            "name": null,
+            "matched": false,
+            "matches": null,
+            "lists": null,
+            "match_score": null
+          },
+          "receipt": "0x4646cfaee2e5baf99615b6bb70c95bbe31b572f7b6d06f03a2e269bd20279e85"
+        }
+      ],
+      "pay": {
+        "state": "settled",
+        "asset": "SOL",
+        "signature": "46pf71hY4GwQms42dvDBYKiNe7Qmq2YTeeKAoHAym6dgaiPM7AgHwtgtjP8jz5YebtSGjG9KNF8kB56zw3nkjofH",
+        "memo": "paysheet screen 0x391301bf2de52a1869563b81f29f1841bae35432d6ab18eb889bd0ad80762b22",
+        "explorer": "https://explorer.solana.com/tx/46pf71hY4GwQms42dvDBYKiNe7Qmq2YTeeKAoHAym6dgaiPM7AgHwtgtjP8jz5YebtSGjG9KNF8kB56zw3nkjofH?cluster=devnet"
+      }
+    }
+  ]
+}
