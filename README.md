@@ -99,6 +99,54 @@ On Solana the wallet check proves nothing yet. The wallet provider answered "no 
 
 Run it: `PAYSHEET_KEY_FILE=<key file> SOLANA_KEY_FILE=<devnet keypair> node scripts/solana-settle.mjs` (0.15 test USDC of checks from the key's Telegraph balance, 0.10 devnet SOL plus fees).
 
+## Watching payees between payouts
+
+An [OpenClaw](https://openclaw.ai) agent screens the payees again every four hours, so a payee who turns up on a list is known before payday, not at it.
+
+Every four hours (UTC) OpenClaw's scheduler starts the agent in a fresh session. The agent runs on NVIDIA Nemotron through OpenRouter and follows `skills/paysheet-watch/SKILL.md`:
+
+1. It runs `skills/paysheet-watch/run`. That sends `watch/watchlist.json` to Paysheet's live site as a sheet, so each payee gets the same three checks bought from Telegraph, with receipts. The script compares each decision with the last cycle's and prints decisions only, never a provider's own text.
+2. One row is a control: Mahan Air, a listed airline. If it does not come back held, the agent reports that this cycle's screening can't be trusted.
+3. When a payee's decision changes, or a new payee comes back flagged, the agent screens that payee a second time and reports the change only if the second screen agrees.
+4. It ends with `ALERT` or `NO CHANGE`, one line per finding, and the run's public page.
+
+The script stops at 100 checks a day ($1.00); the site's own limit of 300 a day also applies. A flagged payee would be held at the next payout anyway, because every payout screens again; the watch says so before payday.
+
+The agent can run that one command and nothing else: OpenClaw's command allowlist has one entry, its only tools are running commands and reading files, and it can read only its own workspace. In a test, also run on the scheduler, it was refused `uname -a` ("exec denied: allowlist miss") and reading `~/.bashrc` ("Path escapes sandbox root").
+
+The scheduled cycles so far, each started by OpenClaw with nobody at the keyboard. Every cycle bought 15 checks, and the control was held every time.
+
+| Cycle (UTC) | Agent's report | Run |
+|---|---|---|
+| 2 Dec 12:00 | `ALERT`: Sberbank, added that morning, flagged and confirmed by a second screen ([47b2e852c2a3](https://paysheet.timidan.xyz/run/47b2e852c2a3)). The other three payees came back unresolved, which the agent reported as unresolved, not safe: the node had stopped returning the `matched` field ([bounties issue 251](https://github.com/telegraphprotocol/bounties/issues/251)). | [26d834bbb42f](https://paysheet.timidan.xyz/run/26d834bbb42f) |
+| 2 Dec 16:00 | `NO CHANGE`: the node's answers were back to normal | [b81c3b3c7ebf](https://paysheet.timidan.xyz/run/b81c3b3c7ebf) |
+| 2 Dec 20:00 | `NO CHANGE` | [544965a4de34](https://paysheet.timidan.xyz/run/544965a4de34) |
+| 3 Dec 00:00 | `NO CHANGE` | [1cc6015fe5c2](https://paysheet.timidan.xyz/run/1cc6015fe5c2) |
+| 3 Dec 04:00 | `NO CHANGE` | [af4c27e46335](https://paysheet.timidan.xyz/run/af4c27e46335) |
+| 3 Dec 08:00 | `NO CHANGE` | [f8776d39df47](https://paysheet.timidan.xyz/run/f8776d39df47) |
+| 3 Dec 12:00 | `NO CHANGE` | [302183e415e1](https://paysheet.timidan.xyz/run/302183e415e1) |
+| 3 Dec 16:00 | `NO CHANGE` | [291761ea060c](https://paysheet.timidan.xyz/run/291761ea060c) |
+
+Limits: alerts go to the agent's run history (`openclaw cron runs`) and `data/watch/log.jsonl`; no chat channel is connected, so nobody is messaged yet. It runs as a service on the maintainer's laptop, so cycles are missed while the laptop is off. Providers are named, not discovered, for the reason given at the top. Sberbank is on the watchlist on purpose, to show an alert.
+
+Set it up (OpenClaw needs Node 24.16 or newer):
+
+```bash
+openclaw --profile paysheet onboard --non-interactive --accept-risk --auth-choice openrouter-api-key --openrouter-api-key "$OPENROUTER_API_KEY" --skip-channels --skip-skills --skip-search --gateway-bind loopback --install-daemon
+```
+
+```bash
+echo '{ tools: { allow: ["exec", "read"], exec: { mode: "allowlist", strictInlineEval: true }, fs: { workspaceOnly: true } }, skills: { load: { extraDirs: ["'"$PWD"'/skills"] } }, agents: { defaults: { skills: ["paysheet-watch"] } } }' | openclaw --profile paysheet config patch --stdin
+```
+
+```bash
+openclaw --profile paysheet approvals allowlist add --agent main "$PWD/skills/paysheet-watch/run"
+```
+
+```bash
+openclaw --profile paysheet cron add --name paysheet-watch --cron "0 */4 * * *" --tz UTC --exact --session isolated --tools "exec,read" --no-deliver --model "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free" --message "Run the paysheet watch and report."
+```
+
 ## Evidence
 
 - `test/fixtures/live-names.json` holds the recorded answers from a paid run through this code on 18 Nov 2026, with the providers of that time (64175 for one name check and the wallet, 710637 for the other name check): 10 listed names, 10 invented names, 5 common names and 4 wallet addresses, with their receipts. All 10 listed names and both listed wallets were held; all 10 invented names and both unlisted wallets passed.
